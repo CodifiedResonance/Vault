@@ -2,7 +2,7 @@ id: BP-04
 slug: fatherhood-in-the-age-of-agi
 title: Fatherhood in the Age of AGI
 old_slug: fatherhood-in-the-age-of-agi
-line: Raising children alongside a kind of intelligence that didn't exist when we were raised.
+line: Raising light inside the storm.
 access: gifted
 motif: orbit
 tags: identity
