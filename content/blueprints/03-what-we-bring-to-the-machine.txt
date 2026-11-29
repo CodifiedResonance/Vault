@@ -3,7 +3,7 @@ slug: what-we-bring-to-the-machine
 title: What We Bring to the Machine
 formerly: Creating Consciousness with AI
 old_slug: creating-consciousness-with-ai
-line: Working closely with AI changes the person doing it. Notes on going in with care.
+line: Engaging with superintelligence changes you. Notes from a human, at the bridge.
 access: public
 motif: ripples
 tags: consciousness

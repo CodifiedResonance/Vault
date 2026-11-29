@@ -3,7 +3,7 @@ slug: the-three-builds
 title: The Three Builds
 formerly: The Founder's Core
 old_slug: the-founders-core
-line: Most founders are told to pick one thing. This is for the people who were always going to build more than one.
+line: This is for the people who were always going to build more than one.
 access: public
 motif: rays
 tags: signal, identity
