@@ -642,6 +642,7 @@ def _shell(title, desc, path, fragment, body_class, ld, cfg, og):
 </div>
 <script>window.VAULT=%s;</script>
 <script src="/assets/vault.js?v=__VER__" defer></script>
+<!-- Cloudflare Web Analytics: cookieless count of real visitors --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fcbe669d98184882a66448caa1248e66"}'></script>
 </body>
 </html>
 ''' % (E(title), A(desc), BASE, path, og, FONTS,
