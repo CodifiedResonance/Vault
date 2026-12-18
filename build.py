@@ -516,7 +516,7 @@ def page_blueprint(d):
     hcls = "bp-hero bp-hero-low" if SITE.get("images", {}).get(d["id"], {}).get("hero") == "low" else "bp-hero"
     return '''%s
 <main data-page="blueprint">
-<article class="bp-page" data-slug="%s" data-access="%s" data-motif="%s" data-title="%s">
+<article class="bp-page" data-slug="%s"%s data-access="%s" data-motif="%s" data-title="%s">
   <header class="%s">%s
     <div class="bp-hero-in"><h1 class="bp-title">%s</h1><p class="bp-line">%s</p>%s</div>
   </header>
@@ -529,7 +529,7 @@ def page_blueprint(d):
   %s
 </article>
 </main>
-%s''' % (topbar("blueprints"), d["slug"], acc, d["motif"], A(d["title"]), hcls, hero, E(d["title"]), E(d["line"]), former, acc, STATE[acc], SEAL, gate,
+%s''' % (topbar("blueprints"), d["slug"], (' data-was="%s"' % d["was"]) if d.get("was") else "", acc, d["motif"], A(d["title"]), hcls, hero, E(d["title"]), E(d["line"]), former, acc, STATE[acc], SEAL, gate,
          body, extra, footer())
 
 def page_questions():
@@ -691,6 +691,7 @@ def build_dist():
     red = ["/vault/home / 301", "/vault / 301", "/vault-accords/:slug /accords/:slug/ 301", "/vault-charters/:slug /charters/:slug/ 301",
            "/vault-blueprint/the-cosmic-non-interference-treaty /accords/the-cosmic-non-interference-treaty/ 301"]
     red += ["/vault-blueprint/%s /blueprints/%s/ 301" % (d["old_slug"], d["slug"]) for d in BLUEPRINTS if d.get("old_slug")]
+    red += ["/blueprints/%s/ /blueprints/%s/ 301\n/blueprints/%s /blueprints/%s/ 301" % (d["was"], d["slug"], d["was"], d["slug"]) for d in BLUEPRINTS if d.get("was")]  # renamed Blueprints keep their old links
     red += ["/mirror/identity /identity/ 301", "/the-questions /identity/ 301", "/send-signal /signal/ 301", "/correspondence /signal/ 301", "/correspondence/ /signal/ 301",
             "", "# Chambers that have left the Vault. Point these at their new homes when they exist.",
             "/world-vault https://thelastplatform.com/world-vault/ 301", "/world-vault/* https://thelastplatform.com/world-vault/:splat 301", "/last-platform/moonline https://thelastplatform.com/moonline/ 301", "/last-platform/moonline/* https://thelastplatform.com/moonline/:splat 301", "/last-platform https://thelastplatform.com/ 301", "/last-platform/* https://thelastplatform.com/ 301",

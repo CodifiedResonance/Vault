@@ -546,7 +546,7 @@
       if(trigger){ trigger.querySelector('span').textContent = 'Received'; trigger.disabled = true; }
       msg.textContent = ''; open(scroll);
     };
-    if(access === 'gifted' && sget('localStorage', 'cr-gift-' + slug)) claimed(false);
+    if(access === 'gifted' && (sget('localStorage', 'cr-gift-' + slug) || (page.dataset.was && sget('localStorage', 'cr-gift-' + page.dataset.was)))) claimed(false);  /* readers who received it under its old name keep it */
     if(modal && trigger){
       var kind = modal.dataset.kind, box = $('.vf-box', modal), gform = $('.vf-form', modal), note = $('.vf-note', modal);
       var close = function(){ modal.classList.remove('is-open'); };

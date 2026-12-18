@@ -31,13 +31,17 @@ def tracked(d, xy, text, font, track, fill, anchor_center=False):
     for c, w in zip(text, ws): d.text((x, y), c, font=font, fill=fill); x += w + track
     return total
 
-def wrap(d, text, font, width, max_lines):
+def wrap(d, text, font, width, max_lines, comma=False):
     words, lines, cur = text.split(), [], ""
     for w in words:
         t = (cur + " " + w).strip()
         if d.textlength(t, font=font) <= width: cur = t
         else: lines.append(cur); cur = w
     lines.append(cur)
+    # a title that has to wrap breaks at its comma when both halves fit: "Fatherhood, / Present Tense"
+    if comma and len(lines) > 1 and "," in text:
+        a_, b_ = text.split(",", 1); a_, b_ = a_ + ",", b_.strip()
+        if d.textlength(a_, font=font) <= width and d.textlength(b_, font=font) <= width: lines = [a_, b_]
     if len(lines) > max_lines:
         lines = lines[:max_lines]; lines[-1] = lines[-1].rstrip(",.;:") + "…"
     return lines
@@ -63,7 +67,7 @@ def footer(d):
 
 def text_block(d, eyebrow, title, line, title_font, title_size, upper=False, bottom=H - 112):
     tf = title_font(title_size, 500 if upper else 600)
-    tl = wrap(d, title.upper() if upper else title, tf, W * 0.62, 3)
+    tl = wrap(d, title.upper() if upper else title, tf, W * 0.62, 3, comma=True)
     lf = inter(25, 400); ll = wrap(d, line, lf, W * 0.6, 2) if line else []
     lh, gap = int(title_size * 1.12), 34
     y = bottom - len(ll) * 36 - (gap if ll else 0) - len(tl) * lh

@@ -1,6 +1,7 @@
 id: BP-04
-slug: fatherhood-in-the-age-of-agi
-title: Fatherhood in the Age of AGI
+slug: fatherhood-present-tense
+title: Fatherhood, Present Tense
+was: fatherhood-in-the-age-of-agi
 old_slug: fatherhood-in-the-age-of-agi
 line: Raising light inside the storm.
 access: gifted
