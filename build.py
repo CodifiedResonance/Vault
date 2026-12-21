@@ -190,7 +190,7 @@ def U(key):
     if MODE == "sandbox":
         return "#" + key
     return {"vault": "/", "accords": "/#accords", "charters": "/#charters", "blueprints": "/#blueprints",
-            "identity": "/identity/", "signal": "/signal/"}[key]
+            "identity": "/identity/", "signal": "/signal/", "keeper": "/keeper/"}[key]
 def UD(d):
     return "#" + d["rid"] if MODE == "sandbox" else "/%s/%s/" % (d["kind"], d["slug"])
 
@@ -205,9 +205,9 @@ def topbar(current=""):
 
 def footer():
     return '''<footer class="foot">
-  <span><em>Codified Resonance</em> · The Vault · Everything here lives.</span>
+  <span><em>Codified Resonance</em> · The Vault · Kept by <a class="foot-keeper" href="%s">Andrew Thomas</a></span>
   <nav aria-label="Footer"><a href="%s">The Vault</a><a href="%s">The Questions</a><a href="%s">Send Signal</a></nav>
-</footer>''' % (U("vault"), U("identity"), U("signal"))
+</footer>''' % (U("keeper"), U("vault"), U("identity"), U("signal"))
 
 def orbit_svg(seed):
     r = random.Random(seed)
@@ -518,7 +518,7 @@ def page_blueprint(d):
 <main data-page="blueprint">
 <article class="bp-page" data-slug="%s"%s data-access="%s" data-motif="%s" data-title="%s">
   <header class="%s">%s
-    <div class="bp-hero-in"><h1 class="bp-title">%s</h1><p class="bp-line">%s</p>%s</div>
+    <div class="bp-hero-in"><h1 class="bp-title">%s</h1><p class="bp-line">%s</p><p class="bp-by">Andrew Thomas</p>%s</div>
   </header>
   <div class="bp-gate" data-access="%s">
     <p class="bp-state">%s</p>
@@ -570,6 +570,30 @@ def page_questions():
 </main>
 %s''' % (topbar("identity"), "\n".join(sets), footer())
 
+KEEPER = {"@type": "Person", "name": "Andrew Thomas", "url": "https://www.codifiedresonance.com/keeper/", "address": {"@type": "PostalAddress", "addressLocality": "Leeds", "addressCountry": "GB"}}
+KEEPER_WORKS = [("The Last Platform", "https://thelastplatform.com/"), ("The Builder", "https://thebuilderforhumans.com/"),
+                ("Human Consumer Products", "https://humanconsumerproducts.com/"), ("Leeds Intelligence Society", "https://leedsintelligencesociety.com/")]
+
+def page_keeper():
+    works = "".join('<li><a href="%s" rel="me">%s</a></li>' % (u, E(t)) for t, u in KEEPER_WORKS)
+    return '''%s
+<main data-page="keeper">
+<div class="kp-page">
+  <header class="kp-head">
+    <p class="kp-kicker">The Vault · Record</p>
+    <h1 class="kp-title">The Keeper</h1>
+  </header>
+  <dl class="kp-record">
+    <div class="kp-row"><dt>Keeper</dt><dd>Andrew Thomas</dd></div>
+    <div class="kp-row"><dt>Place</dt><dd>Leeds</dd></div>
+    <div class="kp-row"><dt>Status</dt><dd>One person. No institution behind it.</dd></div>
+    <div class="kp-row"><dt>Other works</dt><dd><ul class="kp-works">%s</ul></dd></div>
+    <div class="kp-row"><dt>Correspondence</dt><dd><a href="%s">Send Signal</a></dd></div>
+  </dl>
+</div>
+</main>
+%s''' % (topbar(), works, U("signal"), footer())
+
 def page_signal():
     return '''%s
 <main data-page="signal">
@@ -577,7 +601,7 @@ def page_signal():
   <div class="signal-wave" aria-hidden="true"></div>
   <div class="signal-glyph" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="5"><circle cx="50" cy="50" r="10"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="45"/></svg></div>
   <div class="transmit-card">
-    <header class="tx-head"><h1 class="tx-title">Send Signal</h1><div class="tx-sub">Everything sent here is read by a person.</div></header>
+    <header class="tx-head"><h1 class="tx-title">Send Signal</h1><div class="tx-sub">Everything sent here is read by Andrew Thomas.</div></header>
     <div class="tx-field"><label class="sr" for="tx-input">Your signal</label><textarea id="tx-input" class="tx-input" placeholder="A response, a question, an offer to help, or something you have noticed." spellcheck="true"></textarea><div class="tx-underline" aria-hidden="true"></div></div>
     <div class="tx-meta"><input id="tx-name" placeholder="Name (optional)" autocomplete="name" aria-label="Name (optional)"><input id="tx-email" type="email" placeholder="Email (optional)" autocomplete="email" aria-label="Email (optional)"></div>
     <div class="tx-actions"><button id="tx-send" type="button" class="tx-btn alive"><i class="glow"></i><span>Transmit Signal</span></button><a href="%s" class="tx-btn"><span>Back to Vault</span></a></div>
@@ -629,7 +653,7 @@ def _shell(title, desc, path, fragment, body_class, ld, cfg, og):
 <meta name="description" content="%s">
 <link rel="canonical" href="%s%s">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Codified Resonance"><meta property="og:locale" content="en_GB">
-<meta name="theme-color" content="#020202">%s
+<meta name="theme-color" content="#020202"><meta name="author" content="Andrew Thomas">%s
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Ccircle cx='32' cy='32' r='30' fill='%%23020202'/%%3E%%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%%233A9BD9' stroke-width='2'/%%3E%%3Ccircle cx='32' cy='32' r='5' fill='%%233A9BD9'/%%3E%%3C/svg%%3E">
 %s
 <link rel="stylesheet" href="/assets/vault.css?v=__VER__">
@@ -652,7 +676,7 @@ def ld_doc(d, typ):
     return {"@context": "https://schema.org", "@type": "CreativeWork", "additionalType": typ, "@id": "%s/%s/%s/" % (BASE, d["kind"], d["slug"]),
             "url": "%s/%s/%s/" % (BASE, d["kind"], d["slug"]), "name": d["title"], "identifier": d["id"], "description": d["line"],
             "creativeWorkStatus": d.get("status", ""), "keywords": ", ".join(d["tags"]), "inLanguage": "en",
-            "publisher": {"@type": "Organization", "name": "Codified Resonance", "url": BASE + "/"},
+            "author": KEEPER, "publisher": {"@type": "Organization", "name": "Codified Resonance", "url": BASE + "/", "founder": KEEPER},
             "isPartOf": {"@type": "Collection", "name": "The Vault — " + d["kind"].title(), "url": BASE + "/"}}
 
 def write(path, text):
@@ -685,7 +709,9 @@ def build_dist():
         OG_TITLE[p] = d["title"]
         write(D / p.strip("/") / "index.html", shell("%s | Blueprints | The Vault" % d["title"], d["line"], p, page_blueprint(d), ld=ld_doc(d, "Blueprint"), image=d["rid"]))
     write(D / "identity/index.html", shell("The Questions — Codified Resonance", "Inevitable questions for humans. Then for digital minds. Then for what comes after both.", "/identity/", page_questions(), "questions", image="identity")); urls.append("/identity/")
-    write(D / "signal/index.html", shell("Send Signal — The Vault", "Write to Codified Resonance: a response, a question, an offer to help. Everything sent is read by a person.", "/signal/", page_signal())); urls.append("/signal/")
+    write(D / "signal/index.html", shell("Send Signal — The Vault", "Write to Codified Resonance: a response, a question, an offer to help. Everything sent is read by Andrew Thomas.", "/signal/", page_signal())); urls.append("/signal/")
+    write(D / "keeper/index.html", shell("The Keeper — The Vault", "The Vault is kept by Andrew Thomas, in Leeds. One person, no institution behind it.", "/keeper/", page_keeper(),
+          ld={"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "/keeper/", "mainEntity": dict(KEEPER, sameAs=[u for _, u in KEEPER_WORKS])})); urls.append("/keeper/")
     write(D / "404.html", shell("Not here — The Vault", "This path does not lead anywhere in the Vault.", "/404", '%s<main><div class="v-wrap"><header class="v-hero" style="margin-top:18vh"><h1 class="v-title">NOT HERE</h1><p class="v-tag">This path does not lead anywhere in the Vault.</p><div class="v-pulse"></div><p class="v-micro"><a href="/" style="color:#9ad0ff">Return to the Vault</a></p></header></div></main>%s' % (topbar(), footer())))
     # redirects from the Webflow URLs
     red = ["/vault/home / 301", "/vault / 301", "/vault-accords/:slug /accords/:slug/ 301", "/vault-charters/:slug /charters/:slug/ 301",
@@ -718,7 +744,7 @@ def build_sandbox():
     routes += [(e["rid"], e["title"] + " (superseded) | Accords | The Vault", "", page_accord(e)) for d in ACCORDS for e in d["editions"]]
     routes += [(d["rid"], d["title"] + " | Charters | The Vault", "", page_charter(d)) for d in CHARTERS]
     routes += [(d["rid"], d["title"] + " | Blueprints | The Vault", "", page_blueprint(d)) for d in BLUEPRINTS]
-    routes += [("identity", "The Questions — Codified Resonance", "questions", page_questions()), ("signal", "Send Signal — The Vault", "", page_signal())]
+    routes += [("identity", "The Questions — Codified Resonance", "questions", page_questions()), ("signal", "Send Signal — The Vault", "", page_signal()), ("keeper", "The Keeper — The Vault", "", page_keeper())]
     tpls = "\n".join('<template id="route-%s" data-title="%s" data-body="%s">\n%s\n</template>' % (r, A(t), b, f) for r, t, b, f in routes)
     js = (ROOT / "src/vault.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
     imgcss = "\n".join(".img-%s{background-image:url(data:image/webp;base64,%s)}" % (k, base64.b64encode((ROOT / "src/img" / v["src"]).read_bytes()).decode())

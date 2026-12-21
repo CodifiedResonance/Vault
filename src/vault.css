@@ -1119,3 +1119,23 @@ body.paper .doc-adopt .bp-btn{color:#111;background:#fff;border-color:#111;box-s
   .tq-closing-standing{max-width:40rem;margin-top:4.5rem;padding-top:3rem;font-size:1.1rem;line-height:1.9}
 }
 @media(min-width:641px) and (prefers-reduced-motion:reduce){.tq-question .tq-question-text,.tq-question .tq-gloss,.tq-question .tq-question-meta{opacity:1!important}}
+
+/* ---------- The Keeper: a record, not a biography ---------- */
+.bp-by{margin:18px auto 0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(231,240,247,.55)}
+.foot-keeper{white-space:nowrap}
+.kp-page{width:min(92vw,880px);margin:0 auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;padding:8vh 0 4vh}
+.kp-kicker{margin:0 0 1.6rem;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint)}
+.kp-title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:-.02em;color:#f1f4f7}
+.kp-record{margin:clamp(3rem,8vh,5.5rem) 0 0;border-top:1px solid var(--line-soft)}
+.kp-row{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line-soft);transition:background .6s}
+.kp-row:hover{background:linear-gradient(90deg,rgba(var(--blue-rgb),.05),transparent 70%)}
+.kp-row dt{margin:0;padding-top:.3rem;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint)}
+.kp-row dd{margin:0;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;color:rgba(231,240,247,.92)}
+.kp-works{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.kp-row a{color:#cfe8ff;text-decoration:none;border-bottom:1px solid rgba(var(--blue-rgb),.35);transition:color .4s,border-color .4s}
+.kp-row a:hover{color:#fff;border-bottom-color:rgba(var(--blue-rgb),.9)}
+@media(max-width:640px){
+  .kp-page{width:auto;margin:0 28px;padding:10vh 0 2rem}
+  .kp-row{grid-template-columns:1fr;gap:.7rem;padding:1.6rem 0}
+  .kp-row dt{padding-top:0}
+}
